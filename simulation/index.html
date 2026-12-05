@@ -1,3 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Simulation</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Simulation">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
 <script src="config.js"></script>
 <script src="monster.js"></script>
@@ -6,7 +20,20 @@
 <script src="main.js"></script>
 
 <style>
+   html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: black;
+      touch-action: none;
+   }
+
    #canvas {
+      display: block;
       background: linear-gradient(to right, black 50%, white 50%);
       width: 100%;
       height: 100%;
@@ -16,14 +43,18 @@
       background-color: white;
       padding: 5px;
       position: absolute;
+      top: env(safe-area-inset-top, 0px);
+      left: env(safe-area-inset-left, 0px);
    }
 </style>
+</head>
 
 <body>
    <header>
       <a href="https://github.com/nodir-t/nodir-t.github.io/tree/main/simulation">source</a>
    </header>
 
-   <canvas id="canvas" >
+   <canvas id="canvas">
    </canvas>
 </body>
+</html>
